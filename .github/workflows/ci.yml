@@ -5,8 +5,8 @@ jobs:
   test:
     runs-on: ubuntu-latest    # a fresh Linux machine
     steps:
-      - uses: actions/checkout@v4       # download your code
-      - uses: actions/setup-python@v5   # install Python
+      - uses: actions/checkout@v7       # download your code
+      - uses: actions/setup-python@v7   # install Python
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt

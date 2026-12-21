@@ -1,0 +1,14 @@
+name: CI                      # name shown on GitHub
+on: [push, pull_request]      # when to run
+
+jobs:
+  test:
+    runs-on: ubuntu-latest    # a fresh Linux machine
+    steps:
+      - uses: actions/checkout@v4       # download your code
+      - uses: actions/setup-python@v5   # install Python
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: python -m pytest
